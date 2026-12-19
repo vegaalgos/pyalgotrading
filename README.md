@@ -1,3 +1,1 @@
-# pyalgotrading
-
 [CURRENTLY NOT MAINTAINED]
