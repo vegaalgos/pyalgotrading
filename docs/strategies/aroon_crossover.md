@@ -2,16 +2,16 @@
 This is a trading strategy called "Aroon Crossover" implemented in Python using the PyAlgoTrading library. The strategy is based on the Aroon indicator crossover.
 
 !!! Links
-    - **[Strategy Code (.py)](https://github.com/algobulls/pyalgostrategypool/blob/master/pyalgostrategypool/aroon_crossover/_strategy.py){target=_blank}**
+    - **[Strategy Code (.py)](https://github.com/vegaalgos/pyalgostrategypool/blob/master/pyalgostrategypool/aroon_crossover/_strategy.py){target=_blank}**
     - **[Strategy Structure (common methods used in a regular and options strategy)](strategy_guides/common_strategy_guide.md){target=_blank}**
 
 !!! Tips "Jupyter Notebooks for Indian Exchange (NSE)"
-    - **[Click here to view a working notebook for NSE exchange in cloud. No installation required. ](https://nbviewer.org/github/algobulls/pyalgotrading/blob/master/jupyter/nse_equity/aroon_crossover.ipynb){target=_blank}**
-    - **[Click here to execute a working notebook for NSE exchange in cloud. No installation required. ](https://mybinder.org/v2/gh/algobulls/pyalgotrading/master?labpath=https%3A%2F%2Fgithub.com%2Falgobulls%2Fpyalgotrading%2Fblob%2Fmaster%2Fjupyter%2Fnse_equity%2Faroon_crossover.ipynb){target=_blank}**
+    - **[Click here to view a working notebook for NSE exchange in cloud. No installation required. ](https://nbviewer.org/github/vegaalgos/pyalgotrading/blob/master/jupyter/nse_equity/aroon_crossover.ipynb){target=_blank}**
+    - **[Click here to execute a working notebook for NSE exchange in cloud. No installation required. ](https://mybinder.org/v2/gh/vegaalgos/pyalgotrading/master?labpath=https%3A%2F%2Fgithub.com%2Fvegaalgos%2Fpyalgotrading%2Fblob%2Fmaster%2Fjupyter%2Fnse_equity%2Faroon_crossover.ipynb){target=_blank}**
 
 !!! Tips "Jupyter Notebook for US Exchange (NASDAQ)"
-    - **[Click here to view a working notebook for NASDAQ exchange in cloud. No installation required. ](https://nbviewer.org/github/algobulls/pyalgotrading/blob/master/jupyter/nasdaq_equity/aroon_crossover_us.ipynb){target=_blank}**
-    - **[Click here to execute a working notebook for NASDAQ exchange in cloud. No installation required. ](https://mybinder.org/v2/gh/algobulls/pyalgotrading/master?urlpath=lab%2Ftree%2Fjupyter%2Fnasdaq_equity%2Faroon_crossover_us.ipynb){target=_blank}**
+    - **[Click here to view a working notebook for NASDAQ exchange in cloud. No installation required. ](https://nbviewer.org/github/vegaalgos/pyalgotrading/blob/master/jupyter/nasdaq_equity/aroon_crossover_us.ipynb){target=_blank}**
+    - **[Click here to execute a working notebook for NASDAQ exchange in cloud. No installation required. ](https://mybinder.org/v2/gh/vegaalgos/pyalgotrading/master?urlpath=lab%2Ftree%2Fjupyter%2Fnasdaq_equity%2Faroon_crossover_us.ipynb){target=_blank}**
 
 
 ## Aroon Indicator

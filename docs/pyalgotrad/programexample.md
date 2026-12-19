@@ -12,7 +12,7 @@ You can either follow this page to create a strategy, or you can pick up a ready
 ---
 ### **Before you start...**
 
-If you want to use a ready strategy from the [pyalgostrategypool](https://github.com/algobulls/pyalgostrategypool){target=_blank} package, then you can directly jump to the [Upload](upload.md) section. 
+If you want to use a ready strategy from the [pyalgostrategypool](https://github.com/vegaalgos/pyalgostrategypool){target=_blank} package, then you can directly jump to the [Upload](upload.md) section. 
 
 ---
 ### **Let's Start...**
@@ -90,20 +90,20 @@ The name should be unique in your collection of strategies.
 
 ---
 #### `def versions_supported()` (optional)
- not required it will take the latest version of AlgoBullsEngine by default
+ not required it will take the latest version of AlgoEngine by default
 ```python
 @staticmethod
 def versions_supported():
-    return AlgoBullsEngineVersion.VERSION_3_2_0
+    return AlgoEngineVersion.VERSION_3_2_0
 ```
 Mark both the above methods as `@staticmethod`.
 
 The `versions_supported` method does the following:
 
-1. It notifies the AlgoBulls platform that the strategy is working correctly for the platform version 3.2.0
+1. It notifies the Algo platform that the strategy is working correctly for the platform version 3.2.0
 2. Since the platform will be constantly upgraded to incorporate new features and improve efficiency, the version may change.
-3. If the version changes, and if you submit a job for this strategy, then the AlgoBulls platform will spawn a server having version 3.2.0 for your strategy.
-4. Having this method ensures that the AlgoBulls platform always provides the correct environment for your strategy.
+3. If the version changes, and if you submit a job for this strategy, then the Algo platform will spawn a server having version 3.2.0 for your strategy.
+4. Having this method ensures that the Algo platform always provides the correct environment for your strategy.
 
 ---
 #### `def strategy_select_instruments_for_entry()`
@@ -312,4 +312,4 @@ The `get_crossover_value` method does the following:
 
 ### **What's Next...**
 ---
-Next, you upload the strategy into your AlgoBulls account.
+Next, you upload the strategy into your Algo account.

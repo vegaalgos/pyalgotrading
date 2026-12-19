@@ -22,5 +22,5 @@ def crossover(val1_hist: Union[Tuple, List, pd.Series], val2_hist: Union[Tuple, 
         - `0` if there is no cut between `val1_hist` and `val2_hist`
 
     """
-    # This is a dummy function with a sole purpose of mimicing the signature of the actual function on the AlgoBulls platform, as described in the documentation.
+    # This is a dummy function with a sole purpose of mimicing the signature of the actual function on the Algo platform, as described in the documentation.
     pass

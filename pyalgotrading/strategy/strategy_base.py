@@ -36,8 +36,8 @@ class StrategyBase(object, metaclass=ABCMeta):
         self.SellOrderBracket = SellOrderBracket
 
         # Dummy strategy config attributes
-        self.strategy_mode = StrategyMode.INTRADAY  # <Type: Enum of type StrategyMode; This attribute will hold one of the following values - StrategyMode.INTRADAY or StrategyMode.DELIVERY. This value is passed to pyalgotrading.algobulls.connection.backtest/papertest/realtrade methods.>
-        self.number_of_lots = 1  # <Type: This attribute will hold one of the following values - StrategyMode.INTRADAY or StrategyMode.DELIVERY. This value is passed to pyalgotrading.algobulls.connection.backtest/papertest/realtrade methods.>
+        self.strategy_mode = StrategyMode.INTRADAY  # <Type: Enum of type StrategyMode; This attribute will hold one of the following values - StrategyMode.INTRADAY or StrategyMode.DELIVERY. This value is passed to pyalgotrading.algo.connection.backtest/papertest/realtrade methods.>
+        self.number_of_lots = 1  # <Type: This attribute will hold one of the following values - StrategyMode.INTRADAY or StrategyMode.DELIVERY. This value is passed to pyalgotrading.algo.connection.backtest/papertest/realtrade methods.>
 
     @staticmethod
     @abstractmethod
@@ -52,14 +52,14 @@ class StrategyBase(object, metaclass=ABCMeta):
     def get_historical_data(self, instrument):
         """
         Fetch the historical data of an instrument
-        This is a dummy function with a sole purpose of mimicing the signature of the actual function on the AlgoBulls platform, as described in the documentation.
+        This is a dummy function with a sole purpose of mimicing the signature of the actual function on the Algo platform, as described in the documentation.
         Args:
             instrument: instrument key
 
         Returns:
             None
         """
-        # This is a dummy function with a sole purpose of mimicing the signature of the actual function on the AlgoBulls platform, as described in the documentation.
+        # This is a dummy function with a sole purpose of mimicing the signature of the actual function on the Algo platform, as described in the documentation.
         pass
 
     def initialize(self):

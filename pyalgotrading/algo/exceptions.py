@@ -1,4 +1,4 @@
-class AlgoBullsAPIBaseException(Exception):
+class AlgoAPIBaseException(Exception):
     """
     Base exception class for all API related exceptions
     """
@@ -16,7 +16,7 @@ class AlgoBullsAPIBaseException(Exception):
         return 'Unknown non-200 status code'
 
 
-class AlgoBullsAPIBadRequestException(AlgoBullsAPIBaseException):
+class AlgoAPIBadRequestException(AlgoAPIBaseException):
     """
     Exception class for HTTP status code of 400 (Bad Request)
     """
@@ -25,7 +25,7 @@ class AlgoBullsAPIBadRequestException(AlgoBullsAPIBaseException):
         return 'Bad Request'
 
 
-class AlgoBullsAPIUnauthorizedErrorException(AlgoBullsAPIBaseException):
+class AlgoAPIUnauthorizedErrorException(AlgoAPIBaseException):
     """
     Exception class for HTTP status code of 401 (Unauthorized)
     """
@@ -34,7 +34,7 @@ class AlgoBullsAPIUnauthorizedErrorException(AlgoBullsAPIBaseException):
         return 'Unauthorized Error'
 
 
-class AlgoBullsAPIInsufficientBalanceErrorException(AlgoBullsAPIBaseException):
+class AlgoAPIInsufficientBalanceErrorException(AlgoAPIBaseException):
     """
     Exception class for HTTP status code of 402 (Insufficient Balance)
     """
@@ -43,7 +43,7 @@ class AlgoBullsAPIInsufficientBalanceErrorException(AlgoBullsAPIBaseException):
         return 'Insufficient Balance'
 
 
-class AlgoBullsAPIForbiddenErrorException(AlgoBullsAPIBaseException):
+class AlgoAPIForbiddenErrorException(AlgoAPIBaseException):
     """
     Exception class for HTTP status code of 403 (Operation not permitted)
     Use case: Trying to START or STOP a strategy when it is in intermediate state.
@@ -53,7 +53,7 @@ class AlgoBullsAPIForbiddenErrorException(AlgoBullsAPIBaseException):
         return 'Forbidden'
 
 
-class AlgoBullsAPIResourceNotFoundErrorException(AlgoBullsAPIBaseException):
+class AlgoAPIResourceNotFoundErrorException(AlgoAPIBaseException):
     """
     Exception class for HTTP status code of 404 (Resource Not Found)
     """
@@ -62,7 +62,7 @@ class AlgoBullsAPIResourceNotFoundErrorException(AlgoBullsAPIBaseException):
         return 'Resource Not Found'
 
 
-class AlgoBullsAPIInternalServerErrorException(AlgoBullsAPIBaseException):
+class AlgoAPIInternalServerErrorException(AlgoAPIBaseException):
     """
     Exception class for HTTP status code of 500 (Internal Server Error)
     """
@@ -71,7 +71,7 @@ class AlgoBullsAPIInternalServerErrorException(AlgoBullsAPIBaseException):
         return 'Internal Server Error'
 
 
-class AlgoBullsAPIGatewayTimeoutErrorException(AlgoBullsAPIBaseException):
+class AlgoAPIGatewayTimeoutErrorException(AlgoAPIBaseException):
     """
     Exception class for HTTP status code of 504 (Gateway Timeout Error)
     """

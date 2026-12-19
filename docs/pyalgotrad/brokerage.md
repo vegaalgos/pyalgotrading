@@ -13,15 +13,15 @@
 - **Explanation:** In addition to the percentage-based fees, some brokers charge a fixed fee for every trade. Use this parameter to include those fixed fees in your backtesting calculations.
 
 ### How to Use
-To incorporate slippage and brokerage into your backtesting, simply pass the desired values for `slippage_percent`, `broker_commission_percentage`, and `broker_commission_price` when calling the `algobulls_connection.get_backtesting_report_pnl_table` function. These parameters help you account for real-world trading costs and execution variations, making your backtesting results more realistic.
+To incorporate slippage and brokerage into your backtesting, simply pass the desired values for `slippage_percent`, `broker_commission_percentage`, and `broker_commission_price` when calling the `algo_connection.get_backtesting_report_pnl_table` function. These parameters help you account for real-world trading costs and execution variations, making your backtesting results more realistic.
 
 - **Note:** When both `broker_commission_percentage` and `broker_commission_price` are provided, the function will automatically calculate the brokerage cost using both parameters and select the option that results in the lower brokerage cost. This ensures that you pay the minimum brokerage fees for your trades.
 
 ### Example
 ```python
-import algobulls_connection
+import algo_connection
 # Fetch PnL data for a trading strategy with custom slippage and brokerage settings
-pnl_table = algobulls_connection.get_backtesting_report_pnl_table(
+pnl_table = algo_connection.get_backtesting_report_pnl_table(
     strategy_code="your_strategy_code",
     show_all_rows=True,
     force_fetch=True,

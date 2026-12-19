@@ -47,7 +47,7 @@ setup(
     # This is a one-line description or tagline of what your project does. This
     # corresponds to the "Summary" metadata field:
     # https://packaging.python.org/specifications/core-metadata/#summary
-    description='Official Python Package for Algorithmic Trading APIs powered by AlgoBulls',  # Optional
+    description='Python Package for Algorithmic Trading APIs',  # Optional
 
     # This is an optional longer description of your project that represents
     # the body of text which users will see when they visit PyPI.
@@ -75,15 +75,15 @@ setup(
     #
     # This field corresponds to the "Home-Page" metadata field:
     # https://packaging.python.org/specifications/core-metadata/#home-page-optional
-    url='https://github.com/algobulls/pyalgotrading',  # Optional
+    url='https://github.com/vegaalgos/pyalgotrading',  # Optional
 
     # This should be your name or the name of the organization which owns the
     # project.
-    author='Pushpak Dagade',  # Optional
+    author='Pushpak Jainn Dagade',  # Optional
 
     # This should be a valid email address corresponding to the author listed
     # above.
-    author_email='pushpak@algobulls.com',  # Optional
+    author_email='guanidene@gmail.com',  # Optional
 
     # Classifiers help users find your project by categorizing it.
     #
@@ -204,9 +204,9 @@ setup(
     # maintainers, and where to support the project financially. The key is
     # what's used to render the link text on PyPI.
     project_urls={  # Optional
-        'Source': 'https://github.com/algobulls/pyalgotrading',
-        'Documentation': 'https://algobulls.github.io/pyalgotrading/',
-        'Bug Reports': 'https://github.com/algobulls/pyalgotrading/issues',
+        'Source': 'https://github.com/vegaalgos/pyalgotrading',
+        'Documentation': 'https://vegaalgos.github.io/pyalgotrading/',
+        'Bug Reports': 'https://github.com/vegaalgos/pyalgotrading/issues',
         'Say Thanks!': 'https://saythanks.io/to/guanidene%40gmail.com',
     },
 )

@@ -1,7 +1,7 @@
 """
-Official Python Package for Algorithmic Trading APIs powered by AlgoBulls.
+Python Package for Algorithmic Trading APIs powered.
 
-Links: [GitHub](https://github.com/algobulls/pyalgotrading) | [AlgoBulls](https://algobulls.com)
+Links: [GitHub](https://github.com/vegaalgos/pyalgotrading) | [Algo](https://vegaalgos.com)
 """
 
 from .talib.talib import talib

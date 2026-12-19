@@ -3,13 +3,13 @@
 This class represents the implementation of an options straddle trading strategy.
 
 !!! Links
-    - **[Strategy Code (.py)](https://github.com/algobulls/pyalgostrategypool/blob/master/pyalgostrategypool/options_straddle/_strategy.py){target=_blank}**
+    - **[Strategy Code (.py)](https://github.com/vegaalgos/pyalgostrategypool/blob/master/pyalgostrategypool/options_straddle/_strategy.py){target=_blank}**
     - **[Strategy Structure (common methods used in a regular and options strategy)](strategy_guides/common_strategy_guide.md){target=_blank}**
 
 
 !!! Tips "Jupyter Notebook for Options from Indian Exchange (NSE)"
-    - **[Click here to view a working notebook for options from NSE exchange in cloud. No installation required. ](https://nbviewer.org/github/algobulls/pyalgotrading/blob/d77ba21f66764971362b51c1a39367a1f78c308d/jupyter/nse_options_jupyter_notebooks/options_straddle.ipynb){target=_blank}**
-    - **[Click here to execute a working notebook for NSE exchange in cloud. No installation required. ](https://mybinder.org/v2/gh/algobulls/pyalgotrading/52ec68cf886a116d72356da261d01537021d7710?urlpath=lab%2Ftree%2Fjupyter%2Fnse_options%2Foptions_straddle.ipynb){target=_blank}**
+    - **[Click here to view a working notebook for options from NSE exchange in cloud. No installation required. ](https://nbviewer.org/github/vegaalgos/pyalgotrading/blob/d77ba21f66764971362b51c1a39367a1f78c308d/jupyter/nse_options_jupyter_notebooks/options_straddle.ipynb){target=_blank}**
+    - **[Click here to execute a working notebook for NSE exchange in cloud. No installation required. ](https://mybinder.org/v2/gh/vegaalgos/pyalgotrading/52ec68cf886a116d72356da261d01537021d7710?urlpath=lab%2Ftree%2Fjupyter%2Fnse_options%2Foptions_straddle.ipynb){target=_blank}**
 
 ### Straddle Options
 - In the stock market, an options straddle is a strategy where an investor simultaneously purchases a call option and a put option with the same strike price and expiration date on a particular underlying asset, such as a stock. The purpose of this strategy is to profit from significant price movements in the underlying asset, regardless of whether the price goes up or down.

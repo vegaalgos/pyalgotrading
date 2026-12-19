@@ -1,9 +1,9 @@
 
 # Phoenix
 
-## AlgoBulls
+## Algo
 
-Welcome to AlgoBulls, the AI-powered trading platform that unlocks new dimensions in algorithmic trading. Our mission is to boost your expertise in designing and executing personalised trading strategies using our cutting-edge product - **Phoenix**. 
+Welcome to Algo, the AI-powered trading platform that unlocks new dimensions in algorithmic trading. Our mission is to boost your expertise in designing and executing personalised trading strategies using our cutting-edge product - **Phoenix**. 
 
 ---
 
@@ -45,17 +45,17 @@ To support our diverse community of users, we have the options of two dynamic pl
 
 ## Join the Community
 
-AlgoBulls is more than just a platform; it's a community. Connect, learn, and collaborate with traders and developers. Code your strategies or explore ours – AlgoBulls is where innovation meets trading expertise.
+Algo is more than just a platform; it's a community. Connect, learn, and collaborate with traders and developers. Code your strategies or explore ours – Algo is where innovation meets trading expertise.
 
 By becoming part of the **Phoenix** community, you tap into a rich network of traders and developers. This community serves as a platform for collaboration, offering guidance, valuable insights, and collective refinement of trading strategies. Diverse perspectives help you approach trading challenges from multiple angles, fostering growth and improvement.
 
-Join us in this journey as AlgoBulls revolutionizes algorithmic trading!
+Join us in this journey as Algo revolutionizes algorithmic trading!
 
 In essence, **Phoenix** is more than a product; it's your comprehensive guide to mastering algorithmic trading. With its user-friendly interface, diverse functionalities, and seamless integration, it's a valuable asset for traders of all levels. By simplifying strategy crafting, integration, execution, and analysis, **Phoenix** empowers you to navigate the trading world with confidence and precision.
 
 ## Open Source Strategy Library
 
-We maintain an open source GitHub repository, [pyalgostrategypool](https://github.com/algobulls/pyalgostrategypool){target=_blank} containing fully functional algorithmic trading strategies. These strategies can be used for Backtesting, Paper Trading, or Live Trading across various brokers and exchanges. The same code works in all trading modes.
+We maintain an open source GitHub repository, [pyalgostrategypool](https://github.com/vegaalgos/pyalgostrategypool){target=_blank} containing fully functional algorithmic trading strategies. These strategies can be used for Backtesting, Paper Trading, or Live Trading across various brokers and exchanges. The same code works in all trading modes.
 
 !!!tip "Keep an eye on our GitHub repo"
     Our team periodically updates the library to add more strategy Python codes
@@ -96,6 +96,6 @@ In the exciting world of algorithmic trading, **Phoenix** offers numerous benefi
 To unleash **Phoenix**'s full potential, dive into its comprehensive documentation. This roadmap offers detailed insights into the product's features, functionalities, and capabilities. It's your go-to resource for harnessing the power of **Phoenix** effectively. The documentation includes:
 
 
-- **[Code Examples](https://github.com/algobulls/pyalgostrategypool){target=_blank}**: Real code snippets showcasing how to implement specific strategies, functions, and techniques using **Phoenix**.
+- **[Code Examples](https://github.com/vegaalgos/pyalgostrategypool){target=_blank}**: Real code snippets showcasing how to implement specific strategies, functions, and techniques using **Phoenix**.
 - **[Python Cookbook for Algorithmic Trading](https://www.amazon.in/Python-Algorithmic-Trading-Cookbook-algorithmic/dp/1838989358){target=_blank}**: A Python Cookbook for Algorithmic Trading, explaining in-depth about strategy creation and execution from scratch using Python. Explore the technical content of the book on [GitHub](https://github.com/PacktPublishing/Python-Algorithmic-Trading-Cookbook){target=_blank}.
 

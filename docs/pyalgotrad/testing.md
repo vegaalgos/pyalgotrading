@@ -1,7 +1,7 @@
 # Execute your Strategy
 
 ## Previously...
-You have uploaded your strategy to the AlgoBulls platform.
+You have uploaded your strategy to the Algo platform.
 
 ---
 ## Now...
@@ -18,7 +18,7 @@ Open a Jupyter Notebook.
 
 The steps you will follow are:
 
-1. Establish a connection to the AlgoBulls Platform.
+1. Establish a connection to the Algo Platform.
 2. Display all Strategies you have in your account.
 3. Select the strategy.
 4. Optionally, print the strategy once.
@@ -49,31 +49,31 @@ Make sure this strategy file is in the same folder as the jupyter notebook.
 ### Import statements
 
 ```python
-from pyalgotrading.algobulls import AlgoBullsConnection
+from pyalgotrading.algo import AlgoConnection
 from datetime import datetime as dt
 from pyalgotrading.constants import *
 ```
 
 ---
-### Establish a connection to the AlgoBulls Platform
+### Establish a connection to the Algo Platform
 
 ```python
-algobulls_connection = AlgoBullsConnection()
-algobulls_connection.get_authorization_url()
+algo_connection = AlgoConnection()
+algo_connection.get_authorization_url()
 ```
 The output of the above step is:
 
-`Please login to this URL with your AlgoBulls credentials and get your developer access token: https://app.algobulls.com/user/login`
+`Please login to this URL with your Algo credentials and get your developer access token: https://app.vegaalgos.com/user/login`
 
 !!! info "Get Developer Key"
-    You will need to log in to your AlgoBulls account and fetch the access token from:  ([See How](prerequisites.md/#algobulls-account){target="_blank"})  
+    You will need to log in to your Algo account and fetch the access token from:  ([See How](prerequisites.md/#vegaalgos-account){target="_blank"})  
     **Settings** -> **General** -> **Developer Options**  
     
 
 Once you have the access token, set it in the code as shown here:
 
 ```python
-algobulls_connection.set_access_token('4365817b795770ea31040a21ad29c8e78b63ad88')
+algo_connection.set_access_token('4365817b795770ea31040a21ad29c8e78b63ad88')
 ```
 
 Replace the token you have copied with the token in the code above.
@@ -83,7 +83,7 @@ Replace the token you have copied with the token in the code above.
 ---
 
 ```python
-all_strategies = algobulls_connection.get_all_strategies()
+all_strategies = algo_connection.get_all_strategies()
 all_strategies
 ```
 
@@ -104,7 +104,7 @@ strategy_code
 You can print your strategy code once to verify if this is the correct code. This step is optional.
 
 ```python
-strategy_details1 = algobulls_connection.get_strategy_details(strategy_code)
+strategy_details1 = algo_connection.get_strategy_details(strategy_code)
 print(strategy_details1)
 ```
 
@@ -114,7 +114,7 @@ print(strategy_details1)
 Now display a few instruments with some keyword. The example below uses 'SBIN' as the keyword.
 
 ```python
-instruments = algobulls_connection.search_instrument('SBIN')
+instruments = algo_connection.search_instrument('SBIN')
 instruments
 ```
 
@@ -132,7 +132,7 @@ instrument
 
 Delete previous trades
 ```python
-algobulls_connection.delete_previous_trades(strategy=strategy)
+algo_connection.delete_previous_trades(strategy=strategy)
 ```
 
 Set the **parameters** for the strategy
@@ -169,7 +169,7 @@ Click on each of the tabs to see the relevant code snippet.
 
 === "**Backtesting**"
     ```python
-    algobulls_connection.backtest(
+    algo_connection.backtest(
             strategy=strategy_code,         # strategy code
             start='2020-7-1 09:15 +0530',   # start date-time of strategy ('YYYY-MM-DD HH:MM z')
             end='2020-7-7 15:30 +0530',     # end date-time of strategy ('YYYY-MM-DD HH:MM z')
@@ -186,7 +186,7 @@ Click on each of the tabs to see the relevant code snippet.
 
 === "**Paper Trading**"
     ```python
-    algobulls_connection.papertrade(
+    algo_connection.papertrade(
             strategy=strategy_code,         # strategy code
             start='09:15 +0530',            # start time of strategy (HH:MM z)     
             end='15:30 +0530',              # end time of strategy (HH:MM z)
@@ -202,7 +202,7 @@ Click on each of the tabs to see the relevant code snippet.
 
 === "**Real Trading**"
     ```python
-    algobulls_connection.realtrade(
+    algo_connection.realtrade(
             strategy=strategy_code,          # strategy code
             start='09:15 +0530',             # start time of strategy (HH:MM z)     
             end='15:30 +0530',               # end time of strategy (HH:MM z)
@@ -223,17 +223,17 @@ There are 4 stages of your strategy execution : **STARTING**, **STARTED**, **STO
 
 === "**Backtesting**"
     ```python
-    algobulls_connection.get_backtesting_job_status(strategy_code)
+    algo_connection.get_backtesting_job_status(strategy_code)
     ```
     
 === "**Paper Trading**"
     ```python
-    algobulls_connection.get_papertrading_job_status(strategy_code)
+    algo_connection.get_papertrading_job_status(strategy_code)
     ```
     
 === "**Real Trading**"
     ```python
-    algobulls_connection.get_realtrading_job_status(strategy_code)
+    algo_connection.get_realtrading_job_status(strategy_code)
     ```
     
 You can stop a submitted job anytime.
@@ -245,17 +245,17 @@ Click on each of the tabs to see the relevant code snippet.
 
 === "**Backtesting**"
     ```python
-    algobulls_connection.stop_backtesting_job(strategy_code)
+    algo_connection.stop_backtesting_job(strategy_code)
     ```
     
 === "**Paper Trading**"
     ```python
-    algobulls_connection.stop_papertrading_job(strategy_code)
+    algo_connection.stop_papertrading_job(strategy_code)
     ```
     
 === "**Real Trading**"
     ```python
-    algobulls_connection.stop_realtrading_job(strategy_code)
+    algo_connection.stop_realtrading_job(strategy_code)
     ```
 
 You can fetch the logs in the middle of a job to monitor the progress.
@@ -272,7 +272,7 @@ Click on each of the tabs to see the relevant code snippet.
 
 === "**Backtesting**"
     ```python
-    logs = algobulls_connection.get_backtesting_logs(
+    logs = algo_connection.get_backtesting_logs(
                 strategy_code,                              # strategy code 
                 display_progress_bar=True,                  # (default=True) to track the execution on progress bar as your strategy is executed
                 print_live_logs: True                       # (default=False) to print the live logs as your strategy is executed
@@ -282,7 +282,7 @@ Click on each of the tabs to see the relevant code snippet.
     
 === "**Paper Trading**"
     ```python
-    logs = algobulls_connection.get_papertrading_logs(
+    logs = algo_connection.get_papertrading_logs(
                 strategy_code,                              # strategy code 
                 display_progress_bar=True,                  # (default=True) to track the execution on progress bar as your strategy is executed
                 print_live_logs: True                       # (default=True) to print the live logs as your strategy is executed
@@ -292,7 +292,7 @@ Click on each of the tabs to see the relevant code snippet.
     
 === "**Real Trading**"
     ```python
-    logs = algobulls_connection.get_realtrading_logs(
+    logs = algo_connection.get_realtrading_logs(
                 strategy_code,                              # strategy code 
                 display_progress_bar=True,                  # (default=True) to track the execution on progress bar as your strategy is executed
                 print_live_logs: True                       # (default=True) to print the live logs as your strategy is executed
@@ -312,7 +312,7 @@ Click on each of the tabs to see the relevant code snippet.
 
 === "**Backtesting**"
     ```python
-    algobulls_connection.get_backtesting_report_pnl_table(
+    algo_connection.get_backtesting_report_pnl_table(
             strategy_code,                      # strategy code
             show_all_rows=True,                 # default=True         
             force_fetch=True,                   # pnl data is saved locally once fetched, to update the locally fetched data, make this parameter True
@@ -325,7 +325,7 @@ Click on each of the tabs to see the relevant code snippet.
     
 === "**Paper Trading**"
     ```python
-    algobulls_connection.get_papertrading_report_pnl_table(
+    algo_connection.get_papertrading_report_pnl_table(
             strategy_code,                      # strategy code
             show_all_rows=True,                 # default=True         
             force_fetch=True,                   # pnl data is saved locally once fetched, to update the locally fetched data, make this parameter True
@@ -338,7 +338,7 @@ Click on each of the tabs to see the relevant code snippet.
     
 === "**Real Trading**"
     ```python
-    algobulls_connection.get_realtrading_report_pnl_table(
+    algo_connection.get_realtrading_report_pnl_table(
             strategy_code,              # strategy code
             show_all_rows=True,         # default=True         
             force_fetch=True,           # pnl data is saved locally once fetched, to update the locally fetched data, make this parameter True
@@ -353,11 +353,11 @@ To know more about slippage and brokerage parameters click [here](./slippage.md)
 Click on each of the tabs to see the relevant code snippet.
 
 !!! Tip "Analytics Tips"
-    You can view your analytics on the Phoenix page as well, simply log inside your AlgoBulls Account, and look for your Strategy in **Phoenix** -> **My Coded Strategies**
+    You can view your analytics on the Phoenix page as well, simply log inside your Algo Account, and look for your Strategy in **Phoenix** -> **My Coded Strategies**
 
 === "**Backtesting**"
     ```python
-    algobulls_connection.get_backtesting_report_statistics(
+    algo_connection.get_backtesting_report_statistics(
         strategy_code,          # strategy code
         report='full',          # format of the report
         html_dump=True          # save report as html file
@@ -366,7 +366,7 @@ Click on each of the tabs to see the relevant code snippet.
     
 === "**Paper Trading**"
     ```python
-    algobulls_connection.get_papertrading_report_statistics(
+    algo_connection.get_papertrading_report_statistics(
         strategy_code,          # strategy code
         report='full',          # format of the report
         html_dump=True          # save report as html file
@@ -375,7 +375,7 @@ Click on each of the tabs to see the relevant code snippet.
     
 === "**Real Trading**"
     ```python
-    algobulls_connection.get_realtrading_report_statistics(
+    algo_connection.get_realtrading_report_statistics(
         strategy_code,          # strategy code
         report='full',          # format of the report
         html_dump=True          # save report as html file
@@ -397,25 +397,25 @@ Click on each of the tabs to see the relevant code snippet.
 
 === "**Backtesting**"
     ```python
-    order_history = algobulls_connection.get_backtesting_report_order_history(strategy_code)
+    order_history = algo_connection.get_backtesting_report_order_history(strategy_code)
     print(order_history)
     ```
     
 === "**Paper Trading**"
     ```python
-    order_history = algobulls_connection.get_papertrading_report_order_history(strategy_code)
+    order_history = algo_connection.get_papertrading_report_order_history(strategy_code)
     print(order_history)
     ```
 
 === "**Real Trading**"
     ```python
-    order_history = algobulls_connection.get_realtrading_report_order_history(strategy_code)
+    order_history = algo_connection.get_realtrading_report_order_history(strategy_code)
     print(order_history)
     ```
 
 !!! Note
     - Order History for Real Trading is not supported by brokers.
-    - Order History for Backtesting, Paper Trading and Real Trading is supported by the **AlgoBulls Virtual Brokers**.
+    - Order History for Backtesting, Paper Trading and Real Trading is supported by the **Algo Virtual Brokers**.
 
 ---
 ## What's Next...

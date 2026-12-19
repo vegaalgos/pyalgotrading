@@ -45,7 +45,7 @@ There 4 sections for configuring your parameters:
 
 Once Strategy and User Parameters are configured, you can follow these steps to execute your strategy.
 
-[//]: # (To know more about the parameters, [click here]&#40;https://help.algobulls.com/member/tweak.html&#41;{target=_blank}.)
+[//]: # (To know more about the parameters, [click here]&#40;https://help.vegaalgos.com/member/tweak.html&#41;{target=_blank}.)
 
 ## Follow these simple steps to test the strategy's performance
 

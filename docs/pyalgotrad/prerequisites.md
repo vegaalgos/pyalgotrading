@@ -2,18 +2,18 @@
 
 You will need the following to start with Pyalgotrading:
 
-1. ### **[AlgoBulls Account](https://www.algobulls.com/){target=_blank}**
-    To upload and test your strategies, you will need this account. You can create your account for FREE on the [AlgoBulls website](https://build.algobulls.com/user/register){target=_blank}.
+1. ### **[Algo Account](https://www.vegaalgos.com/){target=_blank}**
+    To upload and test your strategies, you will need this account. You can create your account for FREE on the [Algo website](https://build.vegaalgos.com/user/register){target=_blank}.
 
 2. ### Developer Key
 To access the features, you will need a developer key. The key can be obtained as follows:
-    - **Step 1**: Activate the [Advanced Phoenix Plan](https://build.algobulls.com/pricing?section=Developers){target=_blank} from the **Pricing** menu.
+    - **Step 1**: Activate the [Advanced Phoenix Plan](https://build.vegaalgos.com/pricing?section=Developers){target=_blank} from the **Pricing** menu.
     [![purchase plan](imgs/purchase_plan.png)](imgs/purchase_plan.png)
-    - **Step 2**: Get the [Developer Key](https://build.algobulls.com/settings?query=eyJpc0xpdmUiOiJ0cnVlIn0%3D&section=developerOptions){target=_blank} from the **Settings** section.
+    - **Step 2**: Get the [Developer Key](https://build.vegaalgos.com/settings?query=eyJpc0xpdmUiOiJ0cnVlIn0%3D&section=developerOptions){target=_blank} from the **Settings** section.
     [![developer key](imgs/developer_key.png)](imgs/developer_key.png)
     !!! Note "Please Note"
-         For security reasons, the **developer key** will get reset every time you log out from your AlgoBulls account.
-    Once you have the developer key, you can access the AlgoBulls platform using `pyalgotrading` functions.   
+         For security reasons, the **developer key** will get reset every time you log out from your Algo account.
+    Once you have the developer key, you can access the Algo platform using `pyalgotrading` functions.   
 
 3. ### **[Python 3.10+](https://www.python.org/downloads/){target=_blank}**
   The Pyalgotrading platform can run all strategies that conform to Python 3.8 or higher. However, we recommend Python 3.10 or higher. 
@@ -29,7 +29,7 @@ To access the features, you will need a developer key. The key can be obtained a
     ``` 
 
 5. ### **[Jupyter Notebook](https://jupyter.org/install){target=_blank}**
-  You will use a Jupyter Notebook to connect to the AlgoBulls platform. Using the notebook, you can upload the strategy, test your strategy (Backtesting, Paper Trading, or Real Trading), and fetch logs.  
+  You will use a Jupyter Notebook to connect to the Algo platform. Using the notebook, you can upload the strategy, test your strategy (Backtesting, Paper Trading, or Real Trading), and fetch logs.  
        Install Jupyter Notebook using the following command:  
        ```
        pip install jupyter

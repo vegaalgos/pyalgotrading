@@ -1,5 +1,5 @@
 """
-Module for AlgoBulls connection
+Module for Algo connection
 """
 import inspect
 import os
@@ -14,23 +14,23 @@ import quantstats as qs
 from tabulate import tabulate
 from tqdm.auto import tqdm
 
-from .api import AlgoBullsAPI
-from .exceptions import AlgoBullsAPIBadRequestException, AlgoBullsAPIGatewayTimeoutErrorException, AlgoBullsAPIUnauthorizedErrorException
-from ..constants import StrategyMode, TradingType, TradingReportType, CandleInterval, AlgoBullsEngineVersion, Country, ExecutionStatus, EXCHANGE_LOCALE_MAP, Locale, CandleIntervalSecondsMap
+from .api import AlgoAPI
+from .exceptions import AlgoAPIBadRequestException, AlgoAPIGatewayTimeoutErrorException, AlgoAPIUnauthorizedErrorException
+from ..constants import StrategyMode, TradingType, TradingReportType, CandleInterval, AlgoEngineVersion, Country, ExecutionStatus, EXCHANGE_LOCALE_MAP, Locale, CandleIntervalSecondsMap
 from ..strategy.strategy_base import StrategyBase
 from ..utils.func import get_valid_enum_names, get_datetime_with_tz, calculate_brokerage, calculate_slippage
 
 
-class AlgoBullsConnection:
+class AlgoConnection:
     """
-    Class for AlgoBulls connection
+    Class for Algo connection
     """
 
     def __init__(self):
         """
         Init method that is used while creating an object of this class
         """
-        self.api = AlgoBullsAPI(self)
+        self.api = AlgoAPI(self)
 
         self.saved_parameters = {
             'start_timestamp_map': {},
@@ -55,8 +55,8 @@ class AlgoBullsConnection:
         Returns:
             Authorization URL
         """
-        url = 'https://app.algobulls.com/user/login'
-        print(f'Please login to this URL with your AlgoBulls credentials and get your developer access token: {url}')
+        url = 'https://app.vegaalgos.com/user/login'
+        print(f'Please login to this URL with your Algo credentials and get your developer access token: {url}')
 
     @staticmethod
     def get_token_url():
@@ -66,7 +66,7 @@ class AlgoBullsConnection:
         Returns:
             Token URL
         """
-        url = f'{AlgoBullsAPI.SERVER_ENDPOINT}settings?section=developerOptions'
+        url = f'{AlgoAPI.SERVER_ENDPOINT}settings?section=developerOptions'
         print(f'Please login to this URL to get your unique token: {url}')
 
     def set_access_token(self, access_token, validate_token=True):
@@ -86,7 +86,7 @@ class AlgoBullsConnection:
             try:
                 _ = self.api.get_all_strategies()
                 print("Access token is valid.")
-            except AlgoBullsAPIUnauthorizedErrorException:
+            except AlgoAPIUnauthorizedErrorException:
                 print(f"Access token is invalid. ", end='')
                 self.get_token_url()
 
@@ -97,7 +97,7 @@ class AlgoBullsConnection:
         All strategies are unique by name, per customer.
         If customer tries to upload strategy with the same name as an already existing strategy -
         if overwrite is False:
-            - AlgoBullsAPIBadRequest Exception will be thrown. No change would be done in the backend database.
+            - AlgoAPIBadRequest Exception will be thrown. No change would be done in the backend database.
         If overwrite is True,
             - Existing strategy with strategy_name would be overwritten. No exception will be thrown.
         If abc_version is not None,
@@ -125,7 +125,7 @@ class AlgoBullsConnection:
         # Get source code, and upload as new strategy (if strategy_code is None) else edit same strategy
         strategy_name = strategy.name if isinstance(strategy.name, str) else strategy.name()
         strategy_details = inspect.getsource(strategy)
-        versions_supported = strategy.versions_supported() if hasattr(strategy, 'versions_supported') else AlgoBullsEngineVersion.VERSION_3_3_0
+        versions_supported = strategy.versions_supported() if hasattr(strategy, 'versions_supported') else AlgoEngineVersion.VERSION_3_3_0
 
         if abc_version is None:
             if isinstance(versions_supported, list):
@@ -206,7 +206,7 @@ class AlgoBullsConnection:
             response = self.api.get_strategy_details(strategy_code)
             strategy_code = response['data']
             return strategy_code
-        except AlgoBullsAPIBadRequestException:
+        except AlgoAPIBadRequestException:
             print(f'ERROR: No strategy found with ID: {strategy_code}')
 
     def search_instrument(self, instrument, exchange='NSE'):
@@ -241,7 +241,7 @@ class AlgoBullsConnection:
                 response = self.api.delete_previous_trades(strategy, trading_type)
                 print(response.get('message'))
                 break
-            except AlgoBullsAPIGatewayTimeoutErrorException as ex:
+            except AlgoAPIGatewayTimeoutErrorException as ex:
                 print(f'Deleting previous trades... in process... (attempt {_})\n{ex}')
                 time.sleep(1)
 
@@ -356,7 +356,7 @@ class AlgoBullsConnection:
                     logs = response.get('data')
                     if logs:
                         break
-                except AlgoBullsAPIGatewayTimeoutErrorException:
+                except AlgoAPIGatewayTimeoutErrorException:
                     tqdm.write(f"\n{'----' * 10}\nFaced an error while fetching logs.\n{'----' * 10}\n")
                     time.sleep(5)
 
@@ -440,7 +440,7 @@ class AlgoBullsConnection:
         assert isinstance(trading_type, TradingType), f'Argument "trading_type" should be an enum of type {TradingType.__name__}'
         assert isinstance(render_as_dataframe, bool), f'Argument "render_as_dataframe" should be a bool'
         assert isinstance(show_all_rows, bool), f'Argument "show_all_rows" should be a bool'
-        # assert (broker is None or isinstance(broker, AlgoBullsSupportedBrokers) is True), f'Argument broker should be None or an enum of type {AlgoBullsSupportedBrokers.__name__}'
+        # assert (broker is None or isinstance(broker, AlgoSupportedBrokers) is True), f'Argument broker should be None or an enum of type {AlgoSupportedBrokers.__name__}'
 
         main_data = []
         total_data = 0
@@ -464,7 +464,7 @@ class AlgoBullsConnection:
                         i += 1
                         break
 
-                except AlgoBullsAPIGatewayTimeoutErrorException:
+                except AlgoAPIGatewayTimeoutErrorException:
                     time.sleep(5)
 
             # break if total requested data is more than total data
@@ -683,7 +683,7 @@ class AlgoBullsConnection:
     def start_job(self, strategy_code=None, start_timestamp=None, end_timestamp=None, instruments=None, lots=None, strategy_parameters=None, candle_interval=None, strategy_mode=None, initial_funds_virtual=None, delete_previous_trades=True,
                   trading_type=None, broking_details=None, **kwargs):
         """
-        Submit a BT/PT/RT job for a strategy on the AlgoBulls Platform
+        Submit a BT/PT/RT job for a strategy on the Algo Platform
 
         Args:
             strategy_code: Strategy code
@@ -730,7 +730,7 @@ class AlgoBullsConnection:
         # Sanity checks - Convert config parameters
         _error_msg_candle = f'Argument "candle" should be a valid string or an enum of type CandleInterval. Possible string values can be: {get_valid_enum_names(CandleInterval)}'
         _error_msg_timestamps = f'\nString Format (YYYY-MM-DD HH:MM z) or an instance of type datetime.datetime for Back Testing \nString Format (HH:MM z) or an instance of type datetime.time for Real trading or Paper Trading'
-        _error_msg_instruments = f'Argument "instruments" should be a valid instrument string or a list of valid instruments strings. You can use the \'get_instrument()\' method of AlgoBullsConnection class to search for instruments'
+        _error_msg_instruments = f'Argument "instruments" should be a valid instrument string or a list of valid instruments strings. You can use the \'get_instrument()\' method of AlgoConnection class to search for instruments'
         _error_msg_mode = f'Argument "mode" should be a valid string or an enum of type StrategyMode. Possible string values can be: {get_valid_enum_names(StrategyMode)}'
         _error_msg_broking_details = 'Argument "broking_details" should be a valid dict with valid keys. Expected keys "brokerName" and "credentialParameters" '
 
@@ -852,7 +852,7 @@ class AlgoBullsConnection:
 
     def backtest(self, strategy=None, start=None, end=None, instruments=None, lots=None, parameters=None, candle=None, mode=None, delete_previous_trades=True, initial_funds_virtual=None, vendor_details=None, **kwargs):
         """
-        Submit a backtesting job for a strategy on the AlgoBulls Platform
+        Submit a backtesting job for a strategy on the Algo Platform
 
         Args:
             strategy: Strategy code
@@ -1002,7 +1002,7 @@ class AlgoBullsConnection:
 
     def papertrade(self, strategy=None, start=None, end=None, instruments=None, lots=None, parameters=None, candle=None, mode=None, delete_previous_trades=True, initial_funds_virtual=None, vendor_details=None, **kwargs):
         """
-        Submit a papertrade job for a strategy on the AlgoBulls Platform
+        Submit a papertrade job for a strategy on the Algo Platform
 
         Args:
             strategy: Strategy code
@@ -1156,7 +1156,7 @@ class AlgoBullsConnection:
         Start a Real Trading session.
         Update: This requires an approval process which is currently on request basis.
 
-        Start a realtrading job for a strategy on the AlgoBulls Platform
+        Start a realtrading job for a strategy on the Algo Platform
 
         Args:
             strategy: Strategy code
@@ -1297,7 +1297,7 @@ class AlgoBullsConnection:
         Returns:
             Report details
         """
-        # assert (isinstance(broker, AlgoBullsSupportedBrokers) is True), f'Argument broker should be an enum of type {AlgoBullsSupportedBrokers.__name__}'
+        # assert (isinstance(broker, AlgoSupportedBrokers) is True), f'Argument broker should be an enum of type {AlgoSupportedBrokers.__name__}'
         assert isinstance(strategy_code, str), f'Argument "strategy_code" should be a string'
 
         return self.get_report_order_history(strategy_code=strategy_code, trading_type=TradingType.REALTRADING, render_as_dataframe=render_as_dataframe, country=country)

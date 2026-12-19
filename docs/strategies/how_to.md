@@ -59,7 +59,7 @@ This example fetches equity instruments with a trading symbol prefix of 'NIFTY' 
 An order object typically contains various attributes providing information about the order:
 
 - `entry_price`: Entry price of the order.
-- `id`: AlgoBulls specific alphanumeric order ID.
+- `id`: Algo specific alphanumeric order ID.
 - `instrument`: Instrument for which the order is placed.
 - `order_code`: Code for the order type (INTRADAY/DELIVERY).
 - `order_time`: Time at which the order is placed.

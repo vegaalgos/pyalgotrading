@@ -2,7 +2,7 @@
 
 ---
 
-To start developing your own strategy, you must first activate a plan from the **[Pricing](https://build.algobulls.com/pricing?section=Smart%20Plans){target=_blank}** section. Select the **[Developers](https://build.algobulls.com/pricing?section=Developers){target=_blank}** tab in the **Pricing** section and select a plan of your choice.
+To start developing your own strategy, you must first activate a plan from the **[Pricing](https://build.vegaalgos.com/pricing?section=Smart%20Plans){target=_blank}** section. Select the **[Developers](https://build.vegaalgos.com/pricing?section=Developers){target=_blank}** tab in the **Pricing** section and select a plan of your choice.
 
 [![pythonbuild](imgs_v2/python_build_plans.png "Click to Enlarge or Ctrl+Click to open in a new Tab")](imgs_v2/python_build_plans.png)
 

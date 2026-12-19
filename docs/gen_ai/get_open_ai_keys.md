@@ -35,7 +35,7 @@ On clicking **Create new secret key** a pop-up will appear, where you can enter 
 [![chat gpt profile](imgs/chat_gpt_api_key_name.png)](imgs/chat_gpt_api_key_name.png)
 [![chat gpt profile](imgs/chat_gpt_copy_api_key.png)](imgs/chat_gpt_copy_api_key.png)
 
-### Step 5 - Ready to go with AlgoBulls
-Once you have copied your secret key then you can now save it on your AlgoBulls Account for accessing the Phoenix Copilot feature to create a strategy, and there you go.  
+### Step 5 - Ready to go with Algo
+Once you have copied your secret key then you can now save it on your Algo Account for accessing the Phoenix Copilot feature to create a strategy, and there you go.  
 To know how to save keys and start with generating strategies using Chat-GPT, click [here](../python_build/python-build-code-gen-ai.md)  
 Happy Trading !

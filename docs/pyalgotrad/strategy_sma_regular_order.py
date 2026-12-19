@@ -21,7 +21,7 @@ class StrategySMARegularOrder(StrategyBase):
 
     @staticmethod
     def versions_supported():
-        return AlgoBullsEngineVersion.VERSION_3_2_0
+        return AlgoEngineVersion.VERSION_3_2_0
 
     def get_crossover_value(self, instrument):
         hist_data = self.get_historical_data(instrument)

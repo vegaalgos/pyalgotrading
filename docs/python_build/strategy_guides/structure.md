@@ -33,7 +33,7 @@ This method is called when your strategy begins, both at the very start and at t
 This method gives your strategy a special name. It's like giving your strategy a unique nickname.
 
 4. ### **versions_supported()**
-This method lets you specify which version of the AlgoBulls Platform your strategy works well with. It's like saying, "My strategy is ready for this specific version of the platform."
+This method lets you specify which version of the Algo Platform your strategy works well with. It's like saying, "My strategy is ready for this specific version of the platform."
 
 ---
 ## Utility Functions
@@ -53,7 +53,7 @@ This handy function calculates something called the "crossover value" for you. I
 
 ## Flowchart
 
-Once you create your own strategy or use a ready strategy from the [pyalgostrategypool](https://github.com/algobulls/pyalgostrategypool){target=_blank} package, this is how it works internally on the AlgoBulls Core Trading Engine.
+Once you create your own strategy or use a ready strategy from the [pyalgostrategypool](https://github.com/vegaalgos/pyalgostrategypool){target=_blank} package, this is how it works internally on the Algo Core Trading Engine.
 
 ![Flowchart](flowchart_structure.png "How does a Strategy work")
 

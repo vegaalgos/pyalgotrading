@@ -39,11 +39,11 @@ class OrderBracketBase(OrderBase):
 
     def is_closed(self):
         """
-        This is a dummy function with a sole purpose of mimicing the signature of the actual function on the AlgoBulls platform, as described in the documentation.
+        This is a dummy function with a sole purpose of mimicing the signature of the actual function on the Algo platform, as described in the documentation.
         Returns:
             True / False
         """
-        # This is a dummy function with a sole purpose of mimicing the signature of the actual function on the AlgoBulls platform, as described in the documentation.
+        # This is a dummy function with a sole purpose of mimicing the signature of the actual function on the Algo platform, as described in the documentation.
         pass
 
 

@@ -1,5 +1,5 @@
 ## Slippage and Brokerage Parameters
-In the `algobulls_connection.get_backtesting_report_pnl_table` function, you have the option to specify `slippage` and `brokerage` parameters to account for transaction costs and execution variations. These parameters allow you to fine-tune your backtesting results to better simulate real-world trading conditions.
+In the `algo_connection.get_backtesting_report_pnl_table` function, you have the option to specify `slippage` and `brokerage` parameters to account for transaction costs and execution variations. These parameters allow you to fine-tune your backtesting results to better simulate real-world trading conditions.
 ### Slippage
 - **Parameter Name:** `slippage_percent`
 - **Type:** float
@@ -8,13 +8,13 @@ In the `algobulls_connection.get_backtesting_report_pnl_table` function, you hav
 - **Explanation:** Imagine you're trading and placing an order at a specific price, but the market moves quickly. Slippage accounts for the price difference between what you expected and what you actually get. Use this parameter to make your backtesting experience more realistic.
 
 ### How to Use
-To incorporate slippage into your backtesting, simply pass the desired values for `slippage_percent`, when calling the `algobulls_connection.get_backtesting_report_pnl_table` function. These parameters help you account for real-world trading costs and execution variations, making your backtesting results more realistic.
+To incorporate slippage into your backtesting, simply pass the desired values for `slippage_percent`, when calling the `algo_connection.get_backtesting_report_pnl_table` function. These parameters help you account for real-world trading costs and execution variations, making your backtesting results more realistic.
 
 ### Example
 ```python
-import algobulls_connection
+import algo_connection
 # Fetch PnL data for a trading strategy with custom slippage  settings
-pnl_table = algobulls_connection.get_backtesting_report_pnl_table(
+pnl_table = algo_connection.get_backtesting_report_pnl_table(
     strategy_code="your_strategy_code",
     show_all_rows=True,
     force_fetch=True,

@@ -9,7 +9,7 @@ The strategy code is basically a Python Class, with its Base Class as StrategyBa
 In this section, you will have the Strategy Class’ “__init__” method (a.k.a. Constructor). This method will extract the Strategy’s Configured Parameters and save them in the different variables. There is another method in this section called “initialization”, which will be called at the start of every trading day that will occur inside the timeline for which you are executing the strategy.
 
 #### 4 Core Loop Methods
-These are the main methods that will be called by the AlgoBulls Core in a sequence for every candle (candle is the minimum time range for which the Open, High, Low and Close values of that instrument are available. Basically it is a representation of a time period and the data corresponds to the trades executed during that period). All the logic design methods are called inside these Core Methods, along with the helping methods.
+These are the main methods that will be called by the Algo Core in a sequence for every candle (candle is the minimum time range for which the Open, High, Low and Close values of that instrument are available. Basically it is a representation of a time period and the data corresponds to the trades executed during that period). All the logic design methods are called inside these Core Methods, along with the helping methods.
 
 ### Optional Function
 #### Algorithmic Calculations Methods
@@ -40,12 +40,12 @@ pip3 install pyalgotrading
 Once you've got it installed, it's time to bring in the magic. Import the package and its constants into your Python file where your trading strategy will take shape.
 
 ```python
-from pyalgotrading.algobulls import AlgoBullsConnection
+from pyalgotrading.algo import AlgoConnection
 from pyalgotrading.strategy import *
 ```
 
 ### Phoenix Web
-Now, if you prefer a web-based approach, we've got you covered. Head over to the "Code New Strategy" section on the Phoenix page of the AlgoBulls website. Here, you can craft your strategy without the need to import any classes or packages. The choice is yours – flexibility at its best.
+Now, if you prefer a web-based approach, we've got you covered. Head over to the "Code New Strategy" section on the Phoenix page of the Algo website. Here, you can craft your strategy without the need to import any classes or packages. The choice is yours – flexibility at its best.
 
 ---
 
@@ -198,7 +198,7 @@ Historical data of the instrument up to a certain point in your strategy is coll
     Here if crossover_value is 0 then the indicators ema_x and ema_y have not crossed. If it is 1 then indicator ema_x has crossed ema_y in upward direction. Similarly if it is -1 then indicator ema_x has crossed ema_y in downward direction
 
 By combining these calculated values with historical data, you can make informed decisions about when to initiate or close a trade. Additionally, you can use this information to compute potential target prices or set stop losses.  
-AlgoBulls' Phoenix empowers you to navigate the complexities of options trading with ease. 
+Algo' Phoenix empowers you to navigate the complexities of options trading with ease. 
 
 **Example:**  
 
@@ -297,7 +297,7 @@ The final piece of the puzzle is "options_instruments_set_up." This function tak
 
 Now, let's talk about the engine that drives your strategy – the core loop functions. 
 
-These include "**strategy_select_instruments_for_entry**", "**strategy_enter_position**", "**strategy_select_instruments_for_exit**" and "**strategy_exit_position**" These functions are called within a loop from the AlgoBulls core until an Exit Event for the strategy occurs.
+These include "**strategy_select_instruments_for_entry**", "**strategy_enter_position**", "**strategy_select_instruments_for_exit**" and "**strategy_exit_position**" These functions are called within a loop from the Algo core until an Exit Event for the strategy occurs.
 
 ---
 ### The 4 Core Loop Functions
@@ -474,7 +474,7 @@ Finally, this function takes parameters:
 * **instrument**: One of the instruments from the selected instruments list returned by "strategy_select_instruments_for_exit."
 * **meta**: Meta-information of that particular instrument, aligning with the instrument from the meta list.
 
-Here, you place orders for the selected instruments, removing them from "self.main_order" to prepare for the next iteration of the AlgoBulls core loop.
+Here, you place orders for the selected instruments, removing them from "self.main_order" to prepare for the next iteration of the Algo core loop.
 
 **Example:**
 This function should ideally look like this. This example was taken from the "EMA Crossover Strategy". Here, we are telling the core to exit all positions:

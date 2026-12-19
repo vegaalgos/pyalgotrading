@@ -4,14 +4,14 @@ A collection of classes of type Enumeration use while programming a new strategy
 from enum import Enum
 
 
-class AlgoBullsEngineVersion(Enum):
+class AlgoEngineVersion(Enum):
     """
     A class of Versioning Constants
     """
     VERSION_3_3_0 = '3.3.0'
 
 
-class AlgoBullsJobStatus(Enum):
+class AlgoJobStatus(Enum):
     """
     A class of job status Constants
     """
@@ -20,7 +20,7 @@ class AlgoBullsJobStatus(Enum):
     JOB_STATUS_UNKNOWN = 'JOB STATUS UNKNOWN'
 
 
-class AlgoBullsJobSubmissionResponse(Enum):
+class AlgoJobSubmissionResponse(Enum):
     """
     A class of responses when querying the job status
     """
@@ -30,7 +30,7 @@ class AlgoBullsJobSubmissionResponse(Enum):
     JOB_NOT_RUNNING = 'JOB NOT RUNNING'
 
 
-class AlgoBullsSupportedBrokers(Enum):
+class AlgoSupportedBrokers(Enum):
     """
     A class of supported brokers
     """

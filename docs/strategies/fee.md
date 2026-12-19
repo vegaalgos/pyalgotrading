@@ -1,5 +1,5 @@
 # Frequently Encountered Errors
-This page provides insights into common errors encountered while developing and executing algorithmic trading strategies, along with their possible causes and solutions. These errors are often logged in the [user.log](https://github.com/algobulls/pyalgostrategypool/blob/master/pyalgostrategypool/aroon_crossover/golden/Aroon%20Crossover/2024-01-12/user.log)
+This page provides insights into common errors encountered while developing and executing algorithmic trading strategies, along with their possible causes and solutions. These errors are often logged in the [user.log](https://github.com/vegaalgos/pyalgostrategypool/blob/master/pyalgostrategypool/aroon_crossover/golden/Aroon%20Crossover/2024-01-12/user.log)
 file.
 ### `Execution time exceeded timeout_duration duration of 60 sec.`
 
